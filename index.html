@@ -1,566 +1,463 @@
 <!DOCTYPE html>
- <html lang="zxx">
-
-    
-<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdulrasheed Olawale | Offensive Security &amp; Vulnerability Research</title>
+<meta name="description" content="Abdulrasheed Olawale (proflamyt). Offensive security manager, red teamer, vulnerability researcher and CTF champion working across web, binary, embedded and hardware targets.">
+<meta name="author" content="Abdulrasheed Olawale">
+<meta property="og:title" content="Abdulrasheed Olawale | Offensive Security &amp; Vulnerability Research">
+<meta property="og:description" content="Red team lead, vulnerability researcher and CTF champion. Web, binary, embedded and hardware.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://proflamyt.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0f14'/%3E%3Cpath d='M16 22l12 10-12 10' fill='none' stroke='%2339d98a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 44h16' stroke='%2339d98a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0f14; --bg-2:#10161d; --card:#131a22; --line:#212b36;
+  --text:#e6edf3; --muted:#93a1b0; --accent:#39d98a; --accent-2:#5cc8ff; --warn:#f2c14e;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f7f8fa; --bg-2:#eef1f4; --card:#ffffff; --line:#d9dfe6;
+    --text:#131a22; --muted:#55616e; --accent:#0e8a52; --accent-2:#0969b8; --warn:#9a6700;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;font-size:16px}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 
-    	<!-- Metas -->
-        <meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-		<meta name="keywords" content="HTML5 Template Zain onepage themeforest" />
-		<meta name="description" content="ol" />
-		<meta name="author" content="" />
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.brand{font-family:var(--mono);font-weight:700;color:var(--text);white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{color:var(--muted);font-size:14px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.nav nav a:hover{color:var(--text);background:var(--bg-2);text-decoration:none}
 
-		<!-- Title  -->
-		<title>Olawale AbdulRasheed</title>
+/* hero */
+.hero{padding:72px 0 48px}
+.hero .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.eyebrow{font-family:var(--mono);color:var(--accent);font-size:14px;margin:0 0 12px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance}
+.lede{font-size:18px;color:var(--muted);margin:0 0 28px;max-width:56ch}
+.lede strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;border:1px solid var(--line);font-weight:600;font-size:15px;color:var(--text);background:var(--card)}
+.btn:hover{border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06140d}
+.btn.primary:hover{filter:brightness(1.08)}
 
-		<!-- Favicon -->
-		<link rel="shortcut icon" href="img/favicon.png" />
+.term{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:13.5px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.term .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+.term .bar b{margin-left:8px;color:var(--muted);font-weight:400;font-size:12px}
+.term pre{margin:0;padding:18px;white-space:pre-wrap;word-break:break-word;line-height:1.75}
+.p{color:var(--accent)} .k{color:var(--accent-2)} .c{color:var(--muted)} .w{color:var(--warn)}
+.cursor{display:inline-block;width:8px;height:1em;background:var(--accent);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.cursor{animation:none}html{scroll-behavior:auto}}
 
-		<!-- Google Fonts -->
-		<link href="https://fonts.googleapis.com/css?family=Raleway:200,300,400,500,600,700,800" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css?family=Rubik:300,400,500,700,900" rel="stylesheet">
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0 0}
+.stat{background:var(--card);padding:20px}
+.stat b{display:block;font-family:var(--mono);font-size:26px;color:var(--accent);line-height:1.2}
+.stat span{color:var(--muted);font-size:14px}
 
-		<!-- Plugins -->
-		<link rel="stylesheet" href="css/plugins.css" />
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+section.first{border-top:0;padding-top:40px}
+.sec-head{margin:0 0 28px}
+.sec-head .tag{font-family:var(--mono);color:var(--accent);font-size:13px}
+h2{font-size:clamp(24px,3.6vw,32px);margin:4px 0 8px;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin:0;max-width:64ch}
 
-        <!-- Core Style Css -->
-        <link rel="stylesheet" href="css/style.css" />
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:36px}
+.about p{margin:0 0 14px;color:var(--muted)}
+.about p strong{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-family:var(--mono);font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--card)}
+.skillset h3{font-size:13px;font-family:var(--mono);color:var(--accent);font-weight:600;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.skillset .chips{margin-bottom:20px}
 
-    </head>
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+a.card{color:inherit}
+a.card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.card{transition:border-color .15s,transform .15s}
+.card .meta{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.card h3{margin:0;font-size:17px;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .go{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:12.5px;color:var(--accent-2)}
 
-    <body>
+.win{border-left:3px solid var(--accent)}
+.win .place{font-family:var(--mono);font-size:12px;color:var(--warn)}
 
-    	<!-- =====================================
-    	==== Start Loading -->
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.timeline li{position:relative;padding:0 0 28px 24px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.timeline .when{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.timeline h3{margin:2px 0 2px;font-size:17px}
+.timeline .org{color:var(--accent-2);font-size:14.5px}
+.timeline ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.timeline ul li{padding:0;margin:0 0 4px}
+.timeline ul li::before{display:none}
 
-    	<div class="loading">
-            <div class="gooey">
-              <span class="dot"></span>
-              <div class="dots">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </div>
+.creds{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.creds li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.creds b{display:block}
+.creds span{color:var(--muted);font-size:14px}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--warn);color:var(--warn);margin-left:6px;vertical-align:2px}
+
+.contact{text-align:center}
+.contact h2{font-size:clamp(26px,4.4vw,38px)}
+.contact p{color:var(--muted);max-width:54ch;margin:0 auto 24px}
+.contact .cta{justify-content:center}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:28px;font-family:var(--mono);font-size:14px}
+
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;font-family:var(--mono);text-align:center}
+
+@media (max-width:860px){
+  .hero{padding:44px 0 32px}
+  .hero .grid,.cols{grid-template-columns:1fr}
+  .cards,.cards.three{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  section{padding:48px 0}
+  .brand{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span>~/</span>proflamyt</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#wins">CTF</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="/300days-of-hacking/">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="eyebrow">$ whoami</p>
+        <h1>Abdulrasheed Olawale</h1>
+        <p class="lede">I lead <strong>offensive security and advanced cyber forensics</strong> at CyberSOC Africa. I break web apps, binaries and embedded devices, then write up exactly how, so the next person can learn it faster than I did.</p>
+        <div class="cta">
+          <a class="btn primary" href="#research">Read my research</a>
+          <a class="btn" href="/300days-of-hacking/">300 Days of Hacking</a>
+          <a class="btn" href="#contact">Get in touch</a>
         </div>
-        
-    	<!-- End Loading ====
-    	======================================= -->
-
-       
-    	<!-- =====================================
-    	==== Start Navbar -->
-
-		<nav class="navbar navbar-expand-lg">
-			<div class="container">
-
-            <!-- Logo -->
-            <a class="logo" href="#">
-                <img src="img/logo-light.png" alt="logo">          
-            </a>
-
-			  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-			    <span class="icon-bar"><i class="fas fa-bars"></i></span>
-			  </button>
-
-			  <!-- navbar links -->
-			  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-			    <ul class="navbar-nav ml-auto">
-			      <li class="nav-item">
-			        <a class="nav-link active" href="#" data-scroll-nav="0">Home</a>
-			      </li>
-			      <li class="nav-item">
-                    <a class="nav-link" href="#" data-scroll-nav="1">About</a>
-                  </li>
-			      <li class="nav-item">
-			        <a class="nav-link" href="#" data-scroll-nav="2">Services</a>
-			      </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="#" data-scroll-nav="3">Portfolio</a>
-                  </li>
-			      <li class="nav-item">
-			        <a class="nav-link" href="/300days-of-hacking/">Blog</a>
-			      </li>
-			      <li class="nav-item">
-			        <a class="nav-link" href="#" data-scroll-nav="5">Contact</a>
-			      </li>
-			    </ul>
-			  </div>
-			</div>
-		</nav>
-
-    	<!-- End Navbar ====
-    	======================================= -->
-
-
-    	<!-- =====================================
-    	==== Start Header -->
-
-    	<header class="header valign bg-img position-re" data-scroll-index="0" data-overlay-dark="4" data-background="img/bg.jpg" data-stellar-background-ratio="0.5">
-
-    		<div class="container">
-    			<div class="row">
-    				<div class="full-width text-center caption mt-50">
-    					<h2>Hello!</h2>
-                        <h1 class="cd-headline push">
-                            <span class="blc">I am </span>
-                            <span class="cd-words-wrapper">
-                                
-                              <b class="is-visible">Olawale AbdulRasheed</b>
-                              <b>a Backend Developer</b>
-                              <b>a Vulnerability Researcher</b>
-								<b>a Hardware Security Researcher</b>
-                              <b>a Mechatronics Engineer</b>
-                            </span>
-                        </h1>
-
-                        <div class="social mt-30">
-                            <a href="https://twitter.com/proflamyt"><i class="icofont icofont-social-twitter"></i></a>
-                            <a href="https://instagram.com/how_tv"><i class="icofont icofont-social-instagram"></i></a>
-                            <a href="#0"><i class="icofont icofont-brand-linkedin"></i></a>
-                           
-                        </div>
-                        
-    				</div>
-    			</div>
-    		</div>
-    	</header>
-
-    	<!-- End Header ====
-    	======================================= -->
-
-
-
-        <!-- =====================================
-        ==== Start Hero -->
-
-        <section class="hero section-padding position-re" data-scroll-index="1">
-            <div class="container">
-                <div class="row">
-                    
-                    <div class="col-lg-5">
-                        <div class="hero-img">
-                            <img src="img/hero.jpg" alt="">
-                        </div>
-                    </div>
-
-                    <div class="offset-lg-1 col-lg-6">
-                        <div class="content">
-                            <h6>Who am i</h6>
-                            <h4>AbdulRasheed Olawale.</h4>
-                            <h5>Backend Engineer</h5>
-                            <p class="mb-10"> I am a Backend Engineer with experience in building scalable and secure applications.I leverage tools like docker , git , kubernetes to facilitate my development and deployment</p>
-                            <p class="mb-40">I build secure software applications and apis using varieties of suitable programming laguages including c/c++, python (django and flask), nodejs (nestjs, express). i am passionate about teaching as well as implementing robotic solutions.  </p>
-                            <h5>Pentester</h5>
-                            <p class="mb-10">I find vulnerabilities in applications, exploit them to show its impact and recommend suitable fixes that can best patch these vulnerabilities </p>
-                            <p class="mb-40">I am proficient in webapp exploitation, mobile applications and linux and windows priviledge exploitations techniques, however i am learning and perfecting my skills in areas like reverse Engineering, hardware vulnerability research,  browser exploitations and malware development</p>
-                            <a href="CV.pdf" class="butn butn-bord" target="_blank">
-                                <span>Download CV</span>
-                            </a>
-                            <a href="#0" class="butn butn-light" data-scroll-nav="5">
-                                <span>Hire Me!</span>
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <svg class="wave" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1920 81.717" enable-background="new 0 0 1920 81.717" xml:space="preserve"><path style="" d="M1920,0c0,0-109.246,46.107-316.333,67.334C1343.5,94,1137.095,77.238,999.167,67.5C854,57.25,637.662,24.697,541.709,18.834C375.334,8.666,147,11,0,37.875V0H1920L1920,0z"></path></svg>
-        </section>
-
-        <!-- End Hero ====
-        ======================================= -->
-
-
-
-        <!-- =====================================
-        ==== Start Services -->
-
-        <section class="services section-padding bg-dark position-re" data-scroll-index="2">
-            <div class="container">
-                <div class="row">
-
-                    <div class="section-head text-center col-md-12">
-                        <h4>Services</h4>
-                    </div>
-                    
-                    <div class="col-lg-3 col-md-6">
-                        <div class="item mb-md50">
-                            <i class="icon icofont icofont-paint"></i>
-                            <h6>Backend Development</h6>
-                            <p>I develop apis using REST and GraphQL</p>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6">
-                        <div class="item mb-md50">
-                            <i class="icon icofont icofont-ui-fire-wall"></i>
-                            <h6>Pentesting </h6>
-                            <p>I look for vulnerabilities in application and ways attackers can exploit them and recommend fixes</p>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6">
-                        <div class="item mb-sm50">
-                            <i class="icon icofont icofont-instrument"></i>
-                            <h6>Influencing</h6>
-                            <p>I run a tech Influencing plartform where i help educate and inspire technical and non technical people</p>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6">
-                        <div class="item">
-                            <i class="icon icofont icofont-chart-histogram-alt"></i>
-                            <h6>Instructor</h6>
-                            <p>I help newbies easily transition into cybersecurity, robotics as well as backend development</p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-            
-            <svg class="wave" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1920 81.717" enable-background="new 0 0 1920 81.717" xml:space="preserve"><path style="" d="M1920,0c0,0-109.246,46.107-316.333,67.334C1343.5,94,1137.095,77.238,999.167,67.5C854,57.25,637.662,24.697,541.709,18.834C375.334,8.666,147,11,0,37.875V0H1920L1920,0z"></path></svg>
-        </section>
-
-        <!-- End Services ====
-        ======================================= -->
-
-
-
-        <!-- =====================================
-        ==== Start Portfolio -->
-
-        <section class="portfolio section-padding position-re" data-scroll-index="3">
-            <div class="container">
-                <div class="row">
-
-                    <div class="section-head text-center col-lg-8 offset-lg-2 col-md-10 offset-md-1">
-                        <h4>Portfolio</h4>
-                    </div>
-
-                    <!-- filter links -->
-                    <div class="filtering text-center col-sm-12">
-                        <span data-filter='*' class="active">All</span>
-                        <span data-filter='.brand'>Backend Development</span>
-                        <span data-filter='.web'>Pentesting</span>
-                        <span data-filter='.graphic'>Robotics</span>
-                    </div>
-
-                    <div class="clearfix"></div>
-
-                    <!-- gallery -->
-                    <div class="gallery text-center full-width">
-
-                        <!-- gallery item -->
-                        <div class="items graphic">
-                            <div class="item-img">
-                                <img src="img/portfolio/1.jpg" alt="image">
-                                <div class="item-img-overlay valign">
-                                    <div class="overlay-info full-width vertical-center">
-                                        <h6>Robotic Arm</h6>
-                                        <p>Developed a robotic arm using fuzzy logic </p>
-                                    </div>
-                                    <a href="img/portfolio/1.jpg" class="popimg">
-                                        <i class="icofont icofont-image"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- gallery item -->
-                        <div class="items web">
-                            <div class="item-img">
-                                <img src="img/portfolio/2.jpg" alt="image">
-                                <div class="item-img-overlay valign">
-                                    <div class="overlay-info full-width vertical-center">
-                                        <h6>Robotic Sprayer </h6>
-                                        <p>monitors water level and soil moisture and sprays equivalent amount of water needed. </p>
-                                    </div>
-                                    <a href="img/portfolio/2.jpg" class="popimg">
-                                        <i class="icofont icofont-image"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- gallery item -->
-                        <div class="items width2 graphic">
-                            <div class="item-img">
-                                <img src="img/portfolio/3.jpg" alt="image">
-                                <div class="item-img-overlay valign">
-                                    <div class="overlay-info full-width vertical-center">
-                                        <h6>Web Development HandyMan Services </h6>
-                                        <p>Built a cloud native application on amazon aws for HandyMan Company</p>
-                                    </div>
-                                    <a href="img/portfolio/3.jpg" class="popimg">
-                                        <i class="icofont icofont-image"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- gallery item -->
-                        <div class="items width2 brand">
-                            <div class="item-img">
-                                <img src="img/portfolio/4.jpg" alt="image">
-                                <div class="item-img-overlay valign">
-                                    <div class="overlay-info full-width vertical-center">
-                                        <h6>Built Academy Website  </h6>
-                                        <p>Built an online Academy website using nestjs and aws service </p>
-                                    </div>
-                                    <a href="img/portfolio/4.jpg" class="popimg">
-                                        <i class="icofont icofont-image"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- gallery item -->
-                        <div class="items brand">
-                            <div class="item-img">
-                                <img src="img/portfolio/5.jpg" alt="image">
-                                <div class="item-img-overlay valign">
-                                    <div class="overlay-info full-width vertical-center">
-                                        <h6>Created cakes and pastry website </h6>
-                                        <p>using python (django) and containerized with docker , i built a cake and pastry website</p>
-                                    </div>
-                                    <a href="img/portfolio/5.jpg" class="popimg">
-                                        <i class="icofont icofont-image"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- gallery item -->
-                        <div class="items web">
-                            <div class="item-img">
-                                <img src="img/portfolio/6.jpg" alt="image">
-                                <div class="item-img-overlay valign">
-                                    <div class="overlay-info full-width vertical-center">
-                                        <h6>Control Of Home Automation Using Yoruba Telegram Chat Bot</h6>
-                                        <p>Home Automation control using Telegram bot (node js)</p>
-                                    </div>
-                                    <a href="img/portfolio/6.jpg" class="popimg">
-                                        <i class="icofont icofont-image"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- gallery item -->
-                        <div class="items brand">
-                            <div class="item-img">
-                                <img src="img/portfolio/7.jpg" alt="image">
-                                <div class="item-img-overlay valign">
-                                    <div class="overlay-info full-width vertical-center">
-                                        <h6>Crearive Design</h6>
-                                        <p>Work description here</p>
-                                    </div>
-                                    <a href="img/portfolio/7.jpg" class="popimg">
-                                        <i class="icofont icofont-image"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-            
-            <svg class="wave dark" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1920 81.717" enable-background="new 0 0 1920 81.717" xml:space="preserve"><path style="" d="M1920,0c0,0-109.246,46.107-316.333,67.334C1343.5,94,1137.095,77.238,999.167,67.5C854,57.25,637.662,24.697,541.709,18.834C375.334,8.666,147,11,0,37.875V0H1920L1920,0z"></path></svg>
-        </section>
-
-        <!-- End Portfolio ====
-        ======================================= -->
-
-
-
-        <!-- =====================================
-        ==== Start Blog -->
-
-        <section class="blog section-padding bg-dark position-re" data-scroll-index="4">
-            <div class="container">
-                <div class="row">
-                    
-                    <div class="section-head text-center col-lg-8 offset-lg-2 col-md-10 offset-md-1">
-                        <h4>Our Blog</h4>
-                    </div>
-                    <div class="clearfix full-width"></div>
-
-                    <div class="col-lg-4">
-                        <div class="item mb-md50">
-                            <div class="post-img position-re o-hidden">
-                                <img src="img/blog/01.jpg" alt="">
-                            </div>
-                            <div class="content">
-                                <span class="data">
-                                    <a href="#0" class="undecro">Git</a>
-                                   
-                                </span>
-                                <h5><a href="https://proflamyt.github.io/300days-of-hacking/tree/main/Day1" class="undecro">Git and Github</a></h5>
-
-                                <a href="https://proflamyt.github.io/300days-of-hacking/tree/main/Day1" class="more mt-30">
-                                    <span>Read More</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4">
-                        <div class="item mb-md50">
-                            <div class="post-img position-re o-hidden">
-                                <img src="img/blog/03.jpg" alt="">
-                            </div>
-                            <div class="content">
-                                <span class="data">
-                                    <a href="#0" class="undecro">web</a>
-                                    
-                                </span>
-                                <h5><a href="https://proflamyt.github.io/300days-of-hacking/tree/main/Day3" class="undecro">Understanding HTTP</a></h5>
-
-                                <a href="https://proflamyt.github.io/300days-of-hacking/tree/main/Day3" class="more mt-30">
-                                    <span>Read More</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-4">
-                        <div class="item">
-                            <div class="post-img position-re o-hidden">
-                                <img src="img/blog/02.jpg" alt="">
-                            </div>
-                            <div class="content">
-                                <span class="data">
-                                    <a href="#0" class="undecro">windows</a>
-                                    
-                                </span>
-                                <h5><a href="https://proflamyt.github.io/300days-of-hacking/tree/main/Day9" class="undecro">Windows Internals.</a></h5>
-
-                                <a href="https://proflamyt.github.io/300days-of-hacking/tree/main/Day9" class="more mt-30">
-                                    <span>Read More</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-            
-            <svg class="wave" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1920 81.717" enable-background="new 0 0 1920 81.717" xml:space="preserve"><path style="" d="M1920,0c0,0-109.246,46.107-316.333,67.334C1343.5,94,1137.095,77.238,999.167,67.5C854,57.25,637.662,24.697,541.709,18.834C375.334,8.666,147,11,0,37.875V0H1920L1920,0z"></path></svg>
-        </section>
-
-        <!-- End Blog ====
-        ======================================= -->
-
-
-
-        <!-- =====================================
-        ==== Start Contact -->
-
-        <section class="contact section-padding position-re" data-scroll-index="5">
-            <div class="container">
-                <div class="row">
-
-                    <div class="section-head text-center col-lg-8 offset-lg-2 col-md-10 offset-md-1">
-                        <h4>Contact Me</h4>
-                    </div>
-
-                    <div class="col-lg-5">
-                        <div class="info bg-img mb-md50" data-background="img/map.png">
-                            
-                            <div class="item">
-                                <div class="coont">
-                                    &emsp;&emsp;&emsp;&emsp;&emsp;<h6>Email : </h6>
-                                    &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;<p>proflamyt@gmail.com</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                  
-
-                </div>
-            </div>
-            
-            <svg class="wave dark" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1920 81.717" enable-background="new 0 0 1920 81.717" xml:space="preserve"><path style="" d="M1920,0c0,0-109.246,46.107-316.333,67.334C1343.5,94,1137.095,77.238,999.167,67.5C854,57.25,637.662,24.697,541.709,18.834C375.334,8.666,147,11,0,37.875V0H1920L1920,0z"></path></svg>
-        </section>
-
-        <!-- End Contact ====
-        ======================================= -->
-
-
-        <!-- =====================================
-        ==== Start Footer -->
-
-        <footer class="text-center bg-dark position-re">
-            <div class="container">
-
-                <!-- Logo -->
-                <a class="logo" href="#">
-                    <img src="img/logo-light.png" alt="logo">          
-                </a>
-                
-                <div class="social">
-                   
-                    <a href="https://twitter.com/proflamyt"><i class="icofont icofont-social-twitter"></i></a>
-                    <a href="https://instagram.com/how_tv"><i class="icofont icofont-social-instagram"></i></a>
-		    <a href="https://github.com/proflamxy"><i class="icofont icofont-social-github"></i></a>
-                    <a href="https://www.linkedin.com/in/abdulrasheedolawale"><i class="icofont icofont-brand-linkedin"></i></a>
-                    
-                </div>
-
-                <p>&copy; 2022  All Rights Reserved.</p>
-
-            </div>
-
-            <svg class="wave" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1920 81.717" enable-background="new 0 0 1920 81.717" xml:space="preserve"><path style="" d="M1920,0c0,0-109.246,46.107-316.333,67.334C1343.5,94,1137.095,77.238,999.167,67.5C854,57.25,637.662,24.697,541.709,18.834C375.334,8.666,147,11,0,37.875V0H1920L1920,0z"></path></svg>
-        </footer>
-
-        <!-- End Footer ====
-        ======================================= -->
-
-
-
-
-       
-        <!-- jQuery -->
-        <script src="js/jquery-3.0.0.min.js"></script>
-        <script src="js/jquery-migrate-3.0.0.min.js"></script>
-
-        <!-- popper.min -->
-        <script src="js/popper.min.js"></script>
-
-        <!-- bootstrap -->
-        <script src="js/bootstrap.min.js"></script>
-
-        <!-- scrollIt -->
-        <script src="js/scrollIt.min.js"></script>
-
-        <!-- animated.headline -->
-        <script src="js/animated.headline.js"></script>
-
-        <!-- jquery.magnific-popup js -->
-        <script src="js/jquery.magnific-popup.min.js"></script>
-
-        <!-- stellar js -->
-        <script src="js/jquery.stellar.min.js"></script>
-
-        <!-- isotope.pkgd.min js -->
-        <script src="js/isotope.pkgd.min.js"></script>
-
-        <!-- validator js -->
-        <script src="js/validator.js"></script>
-
-        <!-- custom scripts -->
-        <script src="js/scripts.js"></script>
-
-    </body>
-
-
+      </div>
+      <div class="term" aria-label="Profile summary">
+        <div class="bar"><i></i><i></i><i></i><b>proflamyt@lagos: ~</b></div>
+<pre><span class="p">$</span> cat profile.yml
+<span class="k">role</span>:     Manager, Offensive Security
+          &amp; Advanced Cyber Forensics
+<span class="k">org</span>:      CyberSOC Africa
+<span class="k">focus</span>:    [red team, exploit dev,
+           reverse engineering,
+           hardware &amp; embedded]
+<span class="k">belt</span>:     pwn.college Blue Belt <span class="c"># ASU</span>
+<span class="k">team</span>:     Err0r <span class="c"># ECOWAS champions</span>
+<span class="k">studying</span>: <span class="w">OSEP (in progress)</span>
+<span class="k">based</span>:    Lagos, Nigeria
+<span class="p">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+      </div>
+    </div>
+
+    <div class="stats" style="margin-top:44px">
+      <div class="stat"><b>3+ yrs</b><span>offensive security at CyberSOC Africa</span></div>
+      <div class="stat"><b>4</b><span>CTF titles, national and regional</span></div>
+      <div class="stat"><b>$10k</b><span>ECOWAS Hackathon grand prize</span></div>
+      <div class="stat"><b>300 days</b><span>public hacking curriculum, self-authored</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">01 / about</span>
+      <h2>Mechatronics engineer turned attacker</h2>
+    </div>
+    <div class="cols">
+      <div class="about">
+        <p>I trained as a <strong>mechatronics engineer</strong> (B.Eng., Federal University Oye-Ekiti), which is why I am as comfortable with a soldering iron and a logic analyser as I am with Burp Suite and GDB. I started in backend engineering, moved into threat intelligence, and now run the offensive side: <strong>red team engagements, penetration tests and forensics</strong> across web, cloud, mobile, Active Directory, IoT and embedded systems.</p>
+        <p>My research interest sits where software meets silicon: <strong>exploit development, reverse engineering, fault injection, RF and applied cryptography</strong>. I compete in CTFs with Team Err0r, I am a member of <strong>Arizona State University's CTF Academy</strong> (pwn.college), and I wrote the hardware challenges for its Academy CTF v2.</p>
+        <p>I also teach. <strong>300 Days of Hacking</strong> is my open curriculum that takes a beginner from git and networking to kernel exploitation, cloud, AI red teaming and voltage glitching.</p>
+      </div>
+      <div class="skillset">
+        <h3>Offensive</h3>
+        <ul class="chips"><li>Red teaming</li><li>Web / mobile / cloud pentest</li><li>Active Directory</li><li>Exploit development</li><li>Reverse engineering</li><li>Fuzzing (AFL++)</li></ul>
+        <h3>Hardware &amp; low level</h3>
+        <ul class="chips"><li>Fault injection</li><li>Embedded / IoT</li><li>RF (nRF24)</li><li>Kernel &amp; microarchitecture</li><li>Cryptography</li></ul>
+        <h3>Tools &amp; languages</h3>
+        <ul class="chips"><li>C</li><li>Python</li><li>Assembly</li><li>JavaScript</li><li>Ghidra</li><li>IDA</li><li>Binary Ninja</li><li>GDB</li><li>WinDbg</li><li>Burp Suite</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wins">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">02 / capture the flag</span>
+      <h2>Competition record</h2>
+      <p>Capturing flags since 2021, mostly with Team Err0r. On CTFtime as <a href="https://ctftime.org/user/119684" rel="noopener">proflamyt</a>, playing with <a href="https://ctftime.org/team/384247" rel="noopener">CTF Academy</a>.</p>
+    </div>
+    <div class="cards">
+      <div class="card win">
+        <span class="place">1st place · National Champions (Nigeria)</span>
+        <h3>ECOWAS Regional Hackathon 2026</h3>
+        <p>Won all three stages for Nigeria: Jeopardy CTF, King of the Hill and Battleground. US$10,000 grand prize with Team Err0r.</p>
+      </div>
+      <div class="card win">
+        <span class="place">Winners</span>
+        <h3>NCSC 2025 CTF</h3>
+        <p>24-hour attack-and-defense CTF organised by NITDA and SecDojo.</p>
+      </div>
+      <div class="card win">
+        <span class="place">Winners</span>
+        <h3>CSEAN-CTF 2026</h3>
+        <p>24-hour battle at the Cybersecure Nigeria Conference, 17 teams and 75 participants.</p>
+      </div>
+      <div class="card win">
+        <span class="place">1st individual · team overall winners</span>
+        <h3>Young CISO Network GreenFist CTF 2023</h3>
+        <p>24-hour non-stop CTF following a month-long bootcamp.</p>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:14.5px;margin:18px 0 0">Also: DoH Africa CTF, 1st in the qualifying stage · pwn.college Advent of Pwn, completed with public writeups · CryptoHack as <a href="https://cryptohack.org/user/Proflamyt/" rel="noopener">Proflamyt</a>.</p>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">03 / research &amp; writeups</span>
+      <h2>Things I broke, and how</h2>
+      <p>Selected writeups. Each one walks through the thought process, not just the final payload.</p>
+    </div>
+    <div class="cards three">
+      <a class="card" href="/300days-of-hacking/Topic85/Fault%20Injection">
+        <span class="meta">hardware · fault injection</span>
+        <h3>Voltage Fault Injection with the Hextree Faultier</h3>
+        <p>Crowbar glitching a running CPU, brute-forcing delay and pulse width until a conditional check breaks and the flag falls out.</p>
+        <span class="go">read →</span>
+      </a>
+      <a class="card" href="/300days-of-hacking/Topic64/WriteUp/insecure-postmessage">
+        <span class="meta">web · account takeover</span>
+        <h3>How We Got Admin Tokens via Insecure PostMessage</h3>
+        <p>A missing origin check in a cross-origin message handler, chained into administrator token theft. Found on a client engagement, fixed by the vendor.</p>
+        <span class="go">read →</span>
+      </a>
+      <a class="card" href="/300days-of-hacking/Topic31/CyberSocCTF/">
+        <span class="meta">defense · TLS fingerprinting</span>
+        <h3>Stopping Bots with JA4 Fingerprints</h3>
+        <p>How I fingerprinted TLS ClientHellos at HAProxy to keep scripted clients out of a CTF web app, and how players adapted.</p>
+        <span class="go">read →</span>
+      </a>
+      <a class="card" href="/300days-of-hacking/Topic93/AI%20Evasion/README.html">
+        <span class="meta">AI red teaming</span>
+        <h3>Fooling MobileNet with SPSA</h3>
+        <p>A black-box adversarial attack that makes an image classifier call a dog a frog with 99.6% confidence.</p>
+        <span class="go">read →</span>
+      </a>
+      <a class="card" href="/300days-of-hacking/Topic30/SSL_Bypass_Flutter">
+        <span class="meta">mobile · reverse engineering</span>
+        <h3>Bypassing SSL Pinning on Flutter</h3>
+        <p>Locating and patching the certificate check in a Flutter app through function pattern matching.</p>
+        <span class="go">read →</span>
+      </a>
+      <a class="card" href="/300days-of-hacking/Topic71/README.html">
+        <span class="meta">binary exploitation</span>
+        <h3>Two-Stage ROP Under NX</h3>
+        <p>Leak libc through puts and the GOT, return to main, then call system("/bin/sh").</p>
+        <span class="go">read →</span>
+      </a>
+      <a class="card" href="/300days-of-hacking/Topic39/PaddingOracle/">
+        <span class="meta">cryptography</span>
+        <h3>Padding Oracle Attack on AES-CBC</h3>
+        <p>A from-scratch implementation of the attack, written after meeting it in a CTF.</p>
+        <span class="go">read →</span>
+      </a>
+      <a class="card" href="/300days-of-hacking/Topic39/Break_XOR/">
+        <span class="meta">cryptography · rust</span>
+        <h3>Breaking Repeating-Key XOR in Rust</h3>
+        <p>Key-length recovery and frequency analysis, implemented step by step.</p>
+        <span class="go">read →</span>
+      </a>
+      <a class="card" href="https://pwn.college/academy-ctf-v2~020f0262/hardware/" rel="noopener">
+        <span class="meta">challenge author · pwn.college</span>
+        <h3>Academy CTF v2 Hardware Challenges</h3>
+        <p>I designed the hardware track: simulated hardware communication protocols that players must speak to retrieve the flags.</p>
+        <span class="go">open →</span>
+      </a>
+    </div>
+    <p style="margin:22px 0 0"><a class="btn" href="/300days-of-hacking/">Browse every writeup on the blog →</a></p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">04 / experience</span>
+      <h2>Where I have worked</h2>
+    </div>
+    <div class="cols">
+      <ol class="timeline">
+        <li>
+          <span class="when">Jan 2026 – Present</span>
+          <h3>Manager, Offensive Security &amp; Advanced Cyber Forensics</h3>
+          <span class="org">CyberSOC Africa</span>
+          <ul>
+            <li>Lead offensive security operations and advanced forensics, including red team engagements against IoT and embedded systems.</li>
+            <li>Own team leadership, recruitment, training and capability development.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Jul 2024 – Jan 2026</span>
+          <h3>Deputy Manager, CyberLAB</h3>
+          <span class="org">CyberSOC Africa</span>
+          <ul>
+            <li>Led advanced red team operations targeting IoT and embedded systems.</li>
+            <li>Oversaw penetration tests and vulnerability assessments across critical infrastructure.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Jun 2023 – Aug 2024</span>
+          <h3>Senior Cyber Threat Intelligence Analyst</h3>
+          <span class="org">CyberSOC Africa</span>
+          <ul>
+            <li>Designed and built threat-actor attribution software.</li>
+            <li>Ran penetration tests on web, cloud and mobile applications.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Apr 2022 – Jul 2023</span>
+          <h3>Lead Backend Engineer</h3>
+          <span class="org">ATChub</span>
+          <ul>
+            <li>Built a scalable backend for IoT, mobile and web platforms, with secure APIs and microservices.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Mar 2022 – Aug 2022</span>
+          <h3>Cybersecurity Facilitator</h3>
+          <span class="org">Aptech</span>
+          <ul>
+            <li>Designed and taught courses in application security, exploit development and ethical hacking.</li>
+          </ul>
+        </li>
+      </ol>
+      <div>
+        <div class="skillset"><h3>Credentials</h3></div>
+        <ul class="creds">
+          <li><b>OSEP <span class="pill">in progress</span></b><span>Offensive Security Experienced Penetration Tester (PEN-300)</span></li>
+          <li><b>pwn.college Blue Belt</b><span>Arizona State University. Binary exploitation, microarchitecture, kernel exploitation, cryptography.</span></li>
+          <li><b>Member, ASU CTF Academy</b><span>pwn.college. Author of the Academy CTF v2 hardware challenges.</span></li>
+          <li><b>OpenSecurityTraining2</b><span>White-box fuzzing with AFL++ · Introductory WinDbg</span></li>
+          <li><b>B.Eng. Mechatronics Engineering</b><span>Federal University Oye-Ekiti. Second Class Upper. Thesis: fuzzy-logic control of a robotic arm.</span></li>
+          <li><b>Speaker, Zenith Bank Tech Fair 2024</b><span>Masterclass: threat actor analysis and attribution with AI.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">05 / projects</span>
+      <h2>Built to create, or to break</h2>
+      <p>A few of the things on my <a href="https://github.com/proflamyt" rel="noopener">GitHub</a>.</p>
+    </div>
+    <div class="cards three">
+      <a class="card" href="/300days-of-hacking/">
+        <span class="meta">curriculum</span>
+        <h3>300 Days of Hacking</h3>
+        <p>Open pentest curriculum: Linux and Windows internals, heap and kernel exploitation, web, AD, cloud, mobile, firmware, hardware and AI red teaming.</p>
+        <span class="go">open →</span>
+      </a>
+      <a class="card" href="https://github.com/proflamyt/detect-channels" rel="noopener">
+        <span class="meta">RF · C++</span>
+        <h3>detect-channels</h3>
+        <p>An Arduino and nRF24L01 scanner that finds which 2.4 GHz channels nearby wireless devices are using.</p>
+        <span class="go">github →</span>
+      </a>
+      <a class="card" href="https://github.com/proflamyt/fuzzy_robotic_arm" rel="noopener">
+        <span class="meta">robotics · C++</span>
+        <h3>Fuzzy-Logic Robotic Arm</h3>
+        <p>Position and orientation control of a robotic arm using fuzzy logic. My undergraduate thesis.</p>
+        <span class="go">github →</span>
+      </a>
+      <a class="card" href="https://github.com/proflamyt/AutoFan" rel="noopener">
+        <span class="meta">embedded · arduino</span>
+        <h3>AutoFan</h3>
+        <p>A fan that sets its own speed from room temperature using a fuzzy-logic inference system.</p>
+        <span class="go">github →</span>
+      </a>
+      <a class="card" href="https://github.com/proflamyt/grass-robot" rel="noopener">
+        <span class="meta">IoT · ESP</span>
+        <h3>grass-robot</h3>
+        <p>Water-level and soil-moisture monitoring with automatic spray control.</p>
+        <span class="go">github →</span>
+      </a>
+      <a class="card" href="https://github.com/proflamyt/IOT-WS-using-TelegramBot" rel="noopener">
+        <span class="meta">IoT · javascript</span>
+        <h3>Yoruba Home Automation Bot</h3>
+        <p>Control your home through a Telegram chatbot that speaks Yoruba.</p>
+        <span class="go">github →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="tag" style="font-family:var(--mono);color:var(--accent);font-size:13px">06 / contact</span>
+    <h2>Let's talk</h2>
+    <p>Open to red team and offensive security roles, hardware security research, and CTF collaborations.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:proflamyt@gmail.com">proflamyt@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/abdulrasheedolawale/" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="links">
+      <a href="https://github.com/proflamyt" rel="noopener">GitHub</a>
+      <a href="https://ctftime.org/user/119684" rel="noopener">CTFtime</a>
+      <a href="https://cryptohack.org/user/Proflamyt/" rel="noopener">CryptoHack</a>
+      <a href="https://twitter.com/proflamyt" rel="noopener">X / Twitter</a>
+      <a href="/300days-of-hacking/">Blog</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y">2026</span> Abdulrasheed Olawale · built by hand, no trackers</div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
 </html>
